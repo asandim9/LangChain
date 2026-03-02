@@ -1,0 +1,25 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          org-iam:
+            provider: org-iam
+            client-id: ${OAUTH_CLIENT_ID}
+            client-secret: ${OAUTH_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+            scope: llm.gateway
+        provider:
+          org-iam:
+            token-uri: https://auth.myorg.com/oauth2/token
+
+llm:
+  gateway:
+    base-url: https://api-gateway.myorg.com/openai/v1
+    model-key-endpoint: https://api-gateway.myorg.com/llm/key
+  model:
+    name: gpt-4o-mini
+  cache:
+    ttl-seconds: 480
+    refresh-skew-seconds: 10
+    refresh-early-ms: 15000

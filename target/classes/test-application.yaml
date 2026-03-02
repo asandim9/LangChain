@@ -1,0 +1,25 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          org-iam:
+            provider: org-iam
+            client-id: dummy
+            client-secret: dummy
+            authorization-grant-type: client_credentials
+            scope: llm.gateway
+        provider:
+          org-iam:
+            token-uri: http://localhost:${wiremock.server.port}/oauth2/token
+
+llm:
+  gateway:
+    base-url: http://localhost:${wiremock.server.port}/openai/v1
+    model-key-endpoint: http://localhost:${wiremock.server.port}/llm/key
+  model:
+    name: gpt-4o-mini
+  cache:
+    ttl-seconds: 480
+    refresh-skew-seconds: 1
+    refresh-early-ms: 1000
